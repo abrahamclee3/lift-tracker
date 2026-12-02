@@ -49,7 +49,7 @@
             pointer-events: none;
             z-index: 0;
             display: flex;
-            align-items: flex-end; /* Pushes the cat to the bottom */
+            align-items: flex-end;
             justify-content: center;
             opacity: 0.12;
             overflow: hidden;
@@ -59,7 +59,12 @@
             width: 260px;
             max-width: 70%;
             height: auto;
-            transform: translateY(30%); /* Tucks the bottom 30% off-screen so it peeks out */
+            transform: translateY(28%);
+            transition: transform 0.25s ease;
+        }
+
+        .cat-bg-layer.above-input-bar svg {
+            transform: translateY(-45px);
         }
     </style>
 </head>
@@ -746,6 +751,7 @@
             document.getElementById('workout-view').classList.toggle('hidden', viewName !== 'workout');
             document.getElementById('exercise-history-view').classList.toggle('hidden', viewName !== 'exercise-history');
             document.getElementById('top-tabs-bar').classList.toggle('hidden', viewName === 'workout');
+            document.querySelector('.cat-bg-layer')?.classList.toggle('above-input-bar', viewName === 'workout');
 
             const selectionBar = document.getElementById('selection-action-bar');
             const exerciseSelectionBar = document.getElementById('exercise-selection-action-bar');
