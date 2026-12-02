@@ -51,7 +51,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            padding-bottom: 120px; /* Clears the bottom search bar completely */
+            padding-bottom: 130px; /* Clears the bottom search bar completely */
             opacity: 0.8;
             overflow: hidden;
         }
@@ -129,33 +129,41 @@
             <!-- Persistent Cat Background -->
             <div class="cat-bg-layer hidden" aria-hidden="true">
                 <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Dumbbell Bar -->
-                    <rect x="48" y="101" width="144" height="18" rx="4" fill="#111827"/>
-                    <!-- Left Plates -->
-                    <rect x="32" y="72" width="22" height="76" rx="11" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-                    <rect x="18" y="86" width="14" height="48" rx="7" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-                    <rect x="11" y="104" width="7" height="12" rx="2" fill="#111827"/>
-                    <!-- Right Plates -->
-                    <rect x="186" y="72" width="22" height="76" rx="11" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-                    <rect x="208" y="86" width="14" height="48" rx="7" fill="#ffffff" stroke="#111827" stroke-width="5"/>
-                    <rect x="222" y="104" width="7" height="12" rx="2" fill="#111827"/>
                     <!-- Tail -->
-                    <path d="M162 115 C166 138 172 162 160 168 C148 174 146 148 150 124" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <!-- Dangling Paws -->
-                    <path d="M84 116 C82 132 96 134 98 118" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M138 116 C136 134 150 136 152 118" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
-                    <!-- Cat Body -->
-                    <path d="M102 74 C124 54 164 56 174 88 C178 102 174 122 168 134 C162 142 152 138 152 126 L152 112 L126 112 L126 128 C126 138 112 138 112 126 L112 108 L92 108 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M148 152 C164 150 170 134 166 122 C163 115 154 118 155 126 C156 134 150 140 144 142" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Cat Body & Legs -->
+                    <path d="M96 92 C88 106 86 126 90 140 C84 150 84 164 92 172 C84 176 86 184 98 184 C108 184 112 178 112 170 C116 168 124 168 128 170 C128 178 132 184 142 184 C154 184 156 176 148 172 C156 164 156 150 150 140 C154 126 152 106 144 92 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Foot Toes -->
+                    <path d="M93 178 L93 183 M99 179 L99 183 M141 179 L141 183 M147 178 L147 183" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Weightlifting Belt -->
+                    <path d="M90 128 Q120 134 150 128 L151 142 Q120 148 89 142 Z" fill="#111827" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="110" y="128" width="20" height="17" rx="3" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>
+                    <rect x="114" y="132" width="12" height="9" rx="1.5" fill="#111827"/>
                     <!-- Cat Head -->
-                    <path d="M62 78 L54 62 L72 68 C78 64 84 62 90 62 L98 48 L108 64 C118 70 124 80 122 92 C120 106 106 114 88 112 C68 110 56 96 62 78 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
-                    <!-- Sleeping Eyes, Nose & Whiskers -->
-                    <path d="M74 88 Q79 93 84 87 M96 84 Q101 89 106 83" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M89 92 L92 95 L94 91 M92 95 L91 99 M87 100 Q91 97 96 100" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M64 91 L54 90 M66 98 L56 100 M114 84 L124 81 M114 91 L124 91" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Zzz -->
-                    <text x="112" y="50" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#111827" transform="rotate(-12 112 50)">z</text>
-                    <text x="122" y="42" font-family="Inter, sans-serif" font-weight="800" font-size="17" fill="#111827" transform="rotate(-10 122 42)">z</text>
-                    <text x="134" y="34" font-family="Inter, sans-serif" font-weight="800" font-size="21" fill="#111827" transform="rotate(-8 134 34)">z</text>
+                    <path d="M92 48 L96 24 L110 38 C116 36 124 36 130 38 L144 24 L148 48 C156 58 158 76 148 88 C138 98 102 98 92 88 C82 76 84 58 92 48 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Inner Ears -->
+                    <path d="M98 44 L99 33 L106 40 M142 44 L141 33 L134 40" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Straining Face (Eyebrows, Eyes, Nose & Mouth) -->
+                    <path d="M105 52 L112 57 M135 52 L128 57" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M100 58 L111 63 L100 66 M140 58 L129 63 L140 66" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M117 67 Q120 65 123 67 L120 71 Z" fill="#111827"/>
+                    <path d="M112 74 C112 79 128 79 128 74 C128 71 124 71 120 73 C116 71 112 71 112 74 Z" fill="#ffffff" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Barbell Bar -->
+                    <path d="M16 115 Q120 103 224 115" fill="none" stroke="#111827" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M16 115 Q120 103 224 115" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Left Plates -->
+                    <rect x="22" y="88" width="12" height="54" rx="6" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="34" y="78" width="16" height="74" rx="8" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="50" y="74" width="18" height="82" rx="9" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <!-- Right Plates -->
+                    <rect x="206" y="88" width="12" height="54" rx="6" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="190" y="78" width="16" height="74" rx="8" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="172" y="74" width="18" height="82" rx="9" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <!-- Gripping Paws -->
+                    <path d="M84 102 C78 102 78 118 88 120 C96 122 100 116 98 106 C97 100 90 100 84 102 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M87 102 L87 109 M92 102 L92 109" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M156 102 C162 102 162 118 152 120 C144 122 140 116 142 106 C143 100 150 100 156 102 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M153 102 L153 109 M148 102 L148 109" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
                 </svg>
             </div>
 
