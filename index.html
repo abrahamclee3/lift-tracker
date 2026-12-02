@@ -51,7 +51,7 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            padding-bottom: 75px; /* Clears the bottom search bar completely */
+            padding-bottom: 85px; /* Clears the bottom search bar completely */
             opacity: 0.8;
             overflow: hidden;
         }
@@ -148,12 +148,15 @@
                         @keyframes lift-barbell {
                             0%, 100% { transform: translate(0, 4px); }
                             15%      { transform: translate(0, 7px); }
-                            45%      { transform: translate(0, -14px); }
-                            50%      { transform: translate(-1.5px, -15px); }
-                            55%      { transform: translate(1.5px, -14px); }
-                            60%      { transform: translate(-1px, -15px); }
-                            65%      { transform: translate(0, -14px); }
+                            45%, 65% { transform: translate(0, -14px); }
                             85%      { transform: translate(0, 4px); }
+                        }
+                        
+                        @keyframes bob-head {
+                            0%, 100% { transform: translate(0, 2px); }
+                            15%      { transform: translate(0, 5px); }
+                            45%, 65% { transform: translate(0, -4px); }
+                            85%      { transform: translate(0, 2px); }
                         }
             
                         @keyframes squat-body {
@@ -166,11 +169,7 @@
                         @keyframes bob-head {
                             0%, 100% { transform: translate(0, 2px); }
                             15%      { transform: translate(0, 5px); }
-                            45%      { transform: translate(0, -4px); }
-                            50%      { transform: translate(-1px, -4px); }
-                            55%      { transform: translate(1px, -4px); }
-                            60%      { transform: translate(-1px, -4px); }
-                            65%      { transform: translate(0, -4px); }
+                            45%, 65% { transform: translate(0, -4px); }
                             85%      { transform: translate(0, 2px); }
                         }
             
