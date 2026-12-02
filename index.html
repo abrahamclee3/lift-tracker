@@ -42,6 +42,24 @@
             outline: none;
             box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
         }
+
+        .cat-bg-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.1;
+            overflow: hidden;
+        }
+
+        .cat-bg-layer svg {
+            width: 240px;
+            max-width: 65%;
+            height: auto;
+        }
     </style>
 </head>
 <body class="text-gray-800 antialiased min-h-screen flex flex-col bg-gray-200">
@@ -107,8 +125,41 @@
 
         <!-- Main View Area -->
         <div class="flex-1 relative overflow-hidden">
+            <!-- Persistent Cat Background -->
+            <div class="cat-bg-layer" aria-hidden="true">
+                <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dumbbell Bar -->
+                    <rect x="48" y="101" width="144" height="18" rx="4" fill="#111827"/>
+                    <!-- Left Plates -->
+                    <rect x="32" y="72" width="22" height="76" rx="11" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="18" y="86" width="14" height="48" rx="7" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="11" y="104" width="7" height="12" rx="2" fill="#111827"/>
+                    <!-- Right Plates -->
+                    <rect x="186" y="72" width="22" height="76" rx="11" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="208" y="86" width="14" height="48" rx="7" fill="#ffffff" stroke="#111827" stroke-width="5"/>
+                    <rect x="222" y="104" width="7" height="12" rx="2" fill="#111827"/>
+                    <!-- Tail -->
+                    <path d="M162 115 C166 138 172 162 160 168 C148 174 146 148 150 124" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Dangling Paws -->
+                    <path d="M84 116 C82 132 96 134 98 118" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M138 116 C136 134 150 136 152 118" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Cat Body -->
+                    <path d="M102 74 C124 54 164 56 174 88 C178 102 174 122 168 134 C162 142 152 138 152 126 L152 112 L126 112 L126 128 C126 138 112 138 112 126 L112 108 L92 108 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Cat Head -->
+                    <path d="M62 78 L54 62 L72 68 C78 64 84 62 90 62 L98 48 L108 64 C118 70 124 80 122 92 C120 106 106 114 88 112 C68 110 56 96 62 78 Z" fill="#ffffff" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Sleeping Eyes, Nose & Whiskers -->
+                    <path d="M74 88 Q79 93 84 87 M96 84 Q101 89 106 83" fill="none" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M89 92 L92 95 L94 91 M92 95 L91 99 M87 100 Q91 97 96 100" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M64 91 L54 90 M66 98 L56 100 M114 84 L124 81 M114 91 L124 91" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Zzz -->
+                    <text x="112" y="50" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#111827" transform="rotate(-12 112 50)">z</text>
+                    <text x="122" y="42" font-family="Inter, sans-serif" font-weight="800" font-size="17" fill="#111827" transform="rotate(-10 122 42)">z</text>
+                    <text x="134" y="34" font-family="Inter, sans-serif" font-weight="800" font-size="21" fill="#111827" transform="rotate(-8 134 34)">z</text>
+                </svg>
+            </div>
+
             <!-- 1. Workouts History View -->
-            <div id="history-view" class="h-full overflow-y-auto p-4 pb-28">
+            <div id="history-view" class="relative z-10 h-full overflow-y-auto p-4 pb-28">
                 <div class="flex justify-between items-center gap-2 mb-3">
                     <h2 class="text-lg font-bold text-gray-700">Your Workouts</h2>
                     <div class="flex items-center gap-1.5">
@@ -142,7 +193,7 @@
             </div>
 
             <!-- 2. Workout View -->
-            <div id="workout-view" class="absolute inset-0 flex flex-col bg-gray-100 hidden z-10">
+            <div id="workout-view" class="absolute inset-0 flex flex-col hidden z-10">
                 <main class="flex-1 p-4 pb-28 overflow-y-auto">
                     <div id="workout-empty-state" class="hidden flex flex-col items-center justify-center mt-12 text-center px-4">
                         <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mb-4 text-gray-400 text-2xl">
@@ -166,7 +217,7 @@
             </div>
 
             <!-- 3. Exercise History View -->
-            <div id="exercise-history-view" class="hidden absolute inset-0 overflow-y-auto p-4 pb-28">
+            <div id="exercise-history-view" class="hidden absolute inset-0 z-10 overflow-y-auto p-4 pb-28">
                 <div class="flex justify-between items-center gap-2 mb-3">
                     <h2 class="text-lg font-bold text-gray-700 truncate">Exercise History</h2>
                     <div class="flex items-center gap-1.5 shrink-0">
