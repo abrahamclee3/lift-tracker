@@ -49,16 +49,17 @@
             pointer-events: none;
             z-index: 0;
             display: flex;
-            align-items: center;
+            align-items: flex-end; /* Pushes the cat to the bottom */
             justify-content: center;
-            opacity: 0.1;
+            opacity: 0.12;
             overflow: hidden;
         }
 
         .cat-bg-layer svg {
-            width: 240px;
-            max-width: 65%;
+            width: 260px;
+            max-width: 70%;
             height: auto;
+            transform: translateY(30%); /* Tucks the bottom 30% off-screen so it peeks out */
         }
     </style>
 </head>
