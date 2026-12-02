@@ -43,7 +43,7 @@
             box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
         }
 
-        .cat-bg-layer {
+        cat-bg-layer {
             position: absolute;
             inset: 0;
             pointer-events: none;
@@ -51,20 +51,15 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
+            padding-bottom: 115px; /* Clears the bottom search bar completely */
             opacity: 0.12;
             overflow: hidden;
         }
 
         .cat-bg-layer svg {
-            width: 260px;
-            max-width: 70%;
+            width: 240px;
+            max-width: 65%;
             height: auto;
-            transform: translateY(28%);
-            transition: transform 0.25s ease;
-        }
-
-        .cat-bg-layer.above-input-bar svg {
-            transform: translateY(-45px);
         }
     </style>
 </head>
@@ -132,7 +127,7 @@
         <!-- Main View Area -->
         <div class="flex-1 relative overflow-hidden">
             <!-- Persistent Cat Background -->
-            <div class="cat-bg-layer" aria-hidden="true">
+            <div class="cat-bg-layer hidden" aria-hidden="true">
                 <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
                     <!-- Dumbbell Bar -->
                     <rect x="48" y="101" width="144" height="18" rx="4" fill="#111827"/>
@@ -751,7 +746,7 @@
             document.getElementById('workout-view').classList.toggle('hidden', viewName !== 'workout');
             document.getElementById('exercise-history-view').classList.toggle('hidden', viewName !== 'exercise-history');
             document.getElementById('top-tabs-bar').classList.toggle('hidden', viewName === 'workout');
-            document.querySelector('.cat-bg-layer')?.classList.toggle('above-input-bar', viewName === 'workout');
+            document.querySelector('.cat-bg-layer')?.classList.toggle('hidden', viewName !== 'workout');
 
             const selectionBar = document.getElementById('selection-action-bar');
             const exerciseSelectionBar = document.getElementById('exercise-selection-action-bar');
